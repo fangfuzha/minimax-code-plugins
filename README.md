@@ -10,9 +10,9 @@
 
 ## 从仓库导入（推荐）
 
-MiniMax Code v3.1.11 起支持从公开 Git 仓库导入插件包。
+MiniMax Code 支持从公开 Git 仓库导入插件包（插件市场 →「创建」→「插件」→「从 Git 仓库导入」，可识别 Agent Plugins 1.0、MiniMax Plugin 与其他兼容格式）。
 
-1. 打开插件市场 →「创建」→「从 Git 仓库导入」。
+1. 打开插件市场 →「创建」→「插件」→「从 Git 仓库导入」。
 2. 粘贴下面任意一条**插件子目录**地址（不要粘贴整个仓库根目录）：
 
    - Context7：`https://github.com/fangfuzha/minimax-code-plugins/tree/main/plugins/context7`
@@ -45,7 +45,7 @@ Context7 端点走 OAuth 2.1 授权码 + PKCE，插件包里没有任何凭据�
 
 若客户端没有为插件提供的服务提供授权入口，可在全局 MCP 设置中手动添加 URL `https://mcp.context7.com/mcp/oauth` 完成登录。
 
-Context7 的实验性源码工具（`grep-code`、`glob-code`、`read-code`、`find-symbol`）由服务端决定是否下发，插件不做干预；登录后一般直接可见。
+Context7 的实验性工具（`get-upgrade-guide`、`submit-docs-feedback`、`grep-code`、`glob-code`、`read-code`、`find-symbol`）由服务端决定是否下发，插件不做干预；登录后一般直接可见，不可见时可在 Dashboard 的 Settings → MCP Tools 中逐个打开。
 
 ## 仓库结构
 

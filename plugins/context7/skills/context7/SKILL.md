@@ -31,11 +31,19 @@ Context7 提供库、框架、SDK、CLI 与云服务的**当前版本**文档、
 |---|---|
 | `resolve-library-id` | 把包名或产品名解析为 Context7 library ID（`/org/project`）。先调用它。 |
 | `query-docs` | 按 library ID 取文档，一次问一个聚焦问题。 |
+
+### 实验性工具
+
+Context7 的**实验性**工具默认不一定下发，是否出现由服务端决定。共两组。
+
+| 工具 | 用途 |
+|---|---|
 | `get-upgrade-guide` | 取某个库从旧版本升级到新版本的完整指南：破坏性变更、迁移步骤、代码改写。 |
+| `submit-docs-feedback` | 当返回的文档明显有错、过时或缺少某个 API 时，把问题反馈给 Context7。 |
 
-### 实验性工具（源码级查询）
+#### 源码级查询
 
-这四个是 Context7 的**实验性**工具，用于在库的源码里检索与定位实现：
+这四个实验性工具用于在库的源码里检索与定位实现：
 
 | 工具 | 用途 |
 |---|---|
@@ -54,12 +62,6 @@ Context7 提供库、框架、SDK、CLI 与云服务的**当前版本**文档、
 - `grep-code` 命中结果里通常带一句 "Next:"，指向下一步该调的 `read-code`；按它继续读，不要重复大范围检索。
 - `find-symbol` 做 `outline` 时用 `path` 指定文件或目录；做 `definition`/`references` 时必须给 `symbol`。
 - `read-code` 单次最多 200 行，需要更多就换 `offset` 继续。
-
-### 反馈工具
-
-| 工具 | 用途 |
-|---|---|
-| `submit-docs-feedback` | 当返回的文档明显有错、过时或缺少某个 API 时，把问题反馈给 Context7。 |
 
 ## 工作流
 
@@ -95,9 +97,9 @@ Context7 提供库、框架、SDK、CLI 与云服务的**当前版本**文档、
 
 实验性源码工具由 Context7 服务端决定是否下发，插件不做干预：
 
-- 已登录的客户端通常已经能直接看到这些工具（本仓库开发时，OAuth 端点在登录后的工具列表中已包含它们）；若没有，可在 Context7 Dashboard 的 Settings → MCP Tools 中逐个打开代码工具；
+- 已登录的客户端通常能直接看到这些工具；若没有，可在 Context7 Dashboard 的 Settings → MCP Tools 中逐个打开；
 - 若你的客户端或账号没有开启，可在请求 URL 后加 `?experimental=1`（`https://mcp.context7.com/mcp/oauth?experimental=1`）一次性打开全部实验性工具——但先确认你的客户端能正确完成该 URL 的 OAuth 流程；
-- 工具列表里看不到 `grep-code` / `glob-code` / `read-code` / `find-symbol` 时，说明服务端没有下发它们，此时只用基础工具与 `get-upgrade-guide`，并在回答中说明这一点，不要假装调用过。
+- 工具列表里看不到这些实验性工具时，说明服务端没有下发它们，此时只用 `resolve-library-id` 与 `query-docs`，并在回答中说明这一点，不要假装调用过。
 
 ## 适用范围
 
