@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "context7": {
+      "type": "streamable-http",
+      "url": "https://mcp.context7.com/mcp/oauth",
+      "description": "Context7：查询库/框架的当前版本文档、升级指南与源码（需 OAuth 登录）",
+      "timeout": 30000
+    }
+  }
+}
