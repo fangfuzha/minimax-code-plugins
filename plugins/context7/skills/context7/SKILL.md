@@ -52,7 +52,7 @@ Context7 的**实验性**工具默认不一定下发，是否出现由服务端�
 | `read-code` | 读取文件的有行号内容（`file_path` 必填，`offset` 起始行，`limit` 最多 200 行）。 |
 | `find-symbol` | 定位符号：`definition`（定义）、`references`（引用，索引可用时用 SCIP 解析）、`outline`（文件或库的导出 API 轮廓）。 |
 
-后三个源码工具（`grep-code`、`glob-code`、`read-code`、`find-symbol`）都**必须**带 `repo`，可选 `version`：
+这四个源码工具（`grep-code`、`glob-code`、`read-code`、`find-symbol`）都**必须**带 `repo`，可选 `version`：
 
 - `repo`：公开 GitHub 仓库的 `owner/repo` 或其 URL，也可以是 Context7 library ID；
 - `version`：git tag（如 `v3.24.2`），或 `latest`。
