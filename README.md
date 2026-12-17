@@ -72,6 +72,7 @@ plugins/
     icon.png, icon-dark.png, README.md, LICENSE
 scripts/
   validate.mjs                    # 校验全部插件包
+  release.mjs                     # 发布产物打包、索引更新与 gh 发布
 ```
 
 ## 本地校验
@@ -81,6 +82,40 @@ node scripts/validate.mjs
 ```
 
 临时文件（如 `.shots/`、`.tmp*/`、`tmp/`、`.split-check/`、`.verify-tmp/`、`*.tmp`、`*.bak`）已在 `.gitignore` 中忽略，不要提交到仓库。
+
+## 发布新版本（发布产物版本管理）
+
+每个插件的版本以 `plugins/<插件>/.minimax-plugin/plugin.json` 的 `version` 为准。发布产物是 GitHub Release 中的 `<插件>-<版本>.zip`（确定性 ZIP，压缩包根目录即插件目录，含 `.minimax-plugin/plugin.json`）；索引 `minimax-plugin-bazaar.json` 里的 `download_url` 指向不可变的 release 资产，并写入 `sha256` 与 `size`。`main` 分支后续更新不会改变已发布版本，旧版本可按自己的 tag/release 随时下载。
+
+1. 修改插件代码，并在 `plugins/<插件>/.minimax-plugin/plugin.json` 提升 `version`（SemVer），提交并推送 `main`。
+2. 打包产物（要求 `plugins/<插件>` 工作区干净，产物输出到本地 `dist/`，默认不入库）：
+
+   ```bash
+   node scripts/release.mjs pack <插件>   # 生成 dist/<插件>-<版本>.zip，打印 sha256 / size / download_url
+   ```
+
+3. 更新索引中该版本的条目（写入 `download_url`、`sha256`、`size` 与 `updated_at`；`--notes` 作为 changelog）：
+
+   ```bash
+   node scripts/release.mjs index <插件> --notes "本次变更说明"
+   ```
+
+4. 提交 `minimax-plugin-bazaar.json` 的改动并推送 `main`。
+5. 用 `gh` 手动发布产物（tag 命名为 `<插件>-v<版本>`）：
+
+   ```bash
+   git tag -a <插件>-v<版本> -m "<插件> v<版本>"
+   git push origin <插件>-v<版本>
+   gh release create <插件>-v<版本> dist/<插件>-<版本>.zip \
+     --repo fangfuzha/minimax-code-plugins \
+     --title "<插件> v<版本>" \
+     --notes "本次变更说明"
+   ```
+
+   也可以用一条命令自动完成打包、tag 推送、`gh release create` 和索引更新：
+   `node scripts/release.mjs publish <插件> --notes "本次变更说明"`（执行后记得提交更新后的索引）。
+
+已发布的版本条目不可修改：有改动时提升版本号并新增 `releases` 记录；不要移动已推送的 tag。
 
 ## 许可
 

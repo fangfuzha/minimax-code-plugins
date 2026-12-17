@@ -9,6 +9,10 @@
 !/README.md
 !/minimax-plugin-bazaar.json
 
+# 脚本
+!/scripts/
+!/scripts/*.mjs
+
 # 插件目录（各插件内部有自己的放行策略 .gitignore）
 !/plugins/
 !/plugins/*/
