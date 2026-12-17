@@ -1,0 +1,62 @@
+{
+  "schema_version": "1",
+  "source_info": {
+    "name": "fangfuzha 插件源",
+    "author": "fangfuzha",
+    "homepage": "https://github.com/fangfuzha/minimax-code-plugins",
+    "description": "fangfuzha 维护的 MiniMax Code 插件：Context7、DeepWiki 与 AI 额度看板。"
+  },
+  "plugins": {
+    "context7": {
+      "display_name": "Context7",
+      "desc": "通过 Context7 查询库与框架的当前版本文档、升级指南和源码，而不是凭记忆或搜索结果回答。",
+      "categories": ["Code"],
+      "icon_url": "./plugins/context7/icon.png",
+      "readme_url": "./plugins/context7/README.md",
+      "bug_report_url": "https://github.com/fangfuzha/minimax-code-plugins/issues",
+      "maintainer": "fangfuzha",
+      "maintainer_url": "https://github.com/fangfuzha",
+      "releases": {
+        "1.0.0": {
+          "changelog": "首个版本：1 个 MCP + 1 个 Skill。",
+          "updated_at": "2026-12-16T19:46:30.021Z",
+          "download_url": "https://github.com/fangfuzha/minimax-code-plugins/tree/main/plugins/context7"
+        }
+      }
+    },
+    "deepwiki": {
+      "display_name": "DeepWiki",
+      "desc": "通过 DeepWiki 阅读公开 GitHub 仓库的结构化文档与问答，理解陌生代码库时优先查它。",
+      "categories": ["Code"],
+      "icon_url": "./plugins/deepwiki/icon.png",
+      "readme_url": "./plugins/deepwiki/README.md",
+      "bug_report_url": "https://github.com/fangfuzha/minimax-code-plugins/issues",
+      "maintainer": "fangfuzha",
+      "maintainer_url": "https://github.com/fangfuzha",
+      "releases": {
+        "1.0.0": {
+          "changelog": "首个版本：1 个 MCP + 1 个 Skill。",
+          "updated_at": "2026-12-16T19:46:30.021Z",
+          "download_url": "https://github.com/fangfuzha/minimax-code-plugins/tree/main/plugins/deepwiki"
+        }
+      }
+    },
+    "ai-quota-dashboard": {
+      "display_name": "AI 额度看板",
+      "desc": "集中展示 MiniMax、OpenAI、Anthropic、DeepSeek、智谱、Kimi、豆包、OpenCode 八家 AI 服务商的额度与用量，可在页面内配置 API Key。",
+      "categories": ["Business"],
+      "icon_url": "./plugins/ai-quota-dashboard/icon.png",
+      "readme_url": "./plugins/ai-quota-dashboard/README.md",
+      "bug_report_url": "https://github.com/fangfuzha/minimax-code-plugins/issues",
+      "maintainer": "fangfuzha",
+      "maintainer_url": "https://github.com/fangfuzha",
+      "releases": {
+        "1.0.0": {
+          "changelog": "首个版本：Mini App 形式的 AI 额度看板，支持 8 家服务商的额度查询与设置面板。",
+          "updated_at": "2026-12-17T11:20:12.378Z",
+          "download_url": "https://github.com/fangfuzha/minimax-code-plugins/tree/main/plugins/ai-quota-dashboard"
+        }
+      }
+    }
+  }
+}

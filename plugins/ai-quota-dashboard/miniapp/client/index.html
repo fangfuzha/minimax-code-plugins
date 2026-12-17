@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>AI 额度看板</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/modals.css" />
+    <link rel="stylesheet" href="./styles/settings.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1><span aria-hidden="true">📊</span> <span data-i18n="title">AI 额度看板</span></h1>
+      <div class="actions">
+        <button id="refreshBtn">🔄 <span id="refreshLabel" data-i18n="refresh">刷新</span></button>
+        <button id="settingsBtn">⚙ <span data-i18n="settings">设置</span></button>
+      </div>
+    </header>
+
+    <section class="summary" id="summary">
+      <div class="item"><span class="label" data-i18n="summaryConfigured">已配置</span><span class="value" id="sumConfigured">-</span></div>
+      <div class="item"><span class="label" data-i18n="summaryTotal">总额度</span><span class="value accent" id="sumTotal">-</span></div>
+      <div class="item"><span class="label" data-i18n="summaryUsed">已用</span><span class="value" id="sumUsed">-</span></div>
+      <div class="item"><span class="label" data-i18n="summaryRemaining">剩余</span><span class="value accent" id="sumRemaining">-</span></div>
+    </section>
+
+    <main class="cards" id="cards"></main>
+
+    <div class="modal-backdrop" id="keyModal">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <span class="modal-title" id="modalTitle">🔑 API Key</span>
+          <button class="modal-close" id="modalClose">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-row">
+            <label id="modalLabel">API Key</label>
+            <input type="password" id="modalKey" placeholder="粘贴 API Key" data-i18n-placeholder="keyPlaceholder" />
+          </div>
+          <div class="modal-status" id="modalStatus"></div>
+        </div>
+        <div class="modal-foot">
+          <button class="primary" id="modalSave" data-i18n="save">保存</button>
+          <button class="danger" id="modalClear" data-i18n="clear">清除</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="settingsModal">
+      <div class="settings-dialog" id="settingsDialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="settings-head">
+          <h2 id="settingsTitle" data-i18n="settings">设置</h2>
+          <button type="button" class="settings-close" id="settingsClose" aria-label="关闭设置" data-i18n-aria-label="settingsClose"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+        </div>
+        <div class="settings-body">
+          <section class="settings-group">
+            <h3 class="settings-group-title" id="themeColorTitle" data-i18n="themeColor">前景色</h3>
+            <div class="settings-card">
+              <div class="accent-grid" role="radiogroup" aria-labelledby="themeColorTitle" id="themeColorGroup" data-setting="themeColor">
+                <button type="button" class="accent-option" role="radio" aria-checked="true" tabindex="0" data-value="auto">
+                  <span class="accent-swatch accent-swatch-auto" aria-hidden="true"></span>
+                  <span class="accent-name" data-i18n="followHost">跟随宿主</span>
+                  <span class="accent-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="accent-option" role="radio" aria-checked="false" tabindex="-1" data-value="#0a84ff">
+                  <span class="accent-swatch" style="--swatch:#0a84ff" aria-hidden="true"></span>
+                  <span class="accent-name" data-i18n="accentBlue">系统蓝</span>
+                  <span class="accent-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="accent-option" role="radio" aria-checked="false" tabindex="-1" data-value="#bf5af2">
+                  <span class="accent-swatch" style="--swatch:#bf5af2" aria-hidden="true"></span>
+                  <span class="accent-name" data-i18n="accentPurple">紫色</span>
+                  <span class="accent-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="accent-option" role="radio" aria-checked="false" tabindex="-1" data-value="#ff375f">
+                  <span class="accent-swatch" style="--swatch:#ff375f" aria-hidden="true"></span>
+                  <span class="accent-name" data-i18n="accentPink">粉色</span>
+                  <span class="accent-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="accent-option" role="radio" aria-checked="false" tabindex="-1" data-value="#ff9f0a">
+                  <span class="accent-swatch" style="--swatch:#ff9f0a" aria-hidden="true"></span>
+                  <span class="accent-name" data-i18n="accentOrange">橙色</span>
+                  <span class="accent-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="accent-option" role="radio" aria-checked="false" tabindex="-1" data-value="#30d158">
+                  <span class="accent-swatch" style="--swatch:#30d158" aria-hidden="true"></span>
+                  <span class="accent-name" data-i18n="accentGreen">绿色</span>
+                  <span class="accent-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="accent-option" role="radio" aria-checked="false" tabindex="-1" data-value="#8e8e93">
+                  <span class="accent-swatch" style="--swatch:#8e8e93" aria-hidden="true"></span>
+                  <span class="accent-name" data-i18n="accentGraphite">石墨灰</span>
+                  <span class="accent-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="accent-option" id="themeColorCustomOption" role="radio" aria-checked="false" tabindex="-1" data-value="custom" aria-haspopup="dialog" aria-expanded="false" aria-controls="themeColorPopover">
+                  <span class="accent-swatch accent-swatch-custom" id="themeColorCustomSwatch" aria-hidden="true"></span>
+                  <span class="accent-name" data-i18n="custom">自定义</span>
+                  <span class="accent-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="settings-group">
+            <h3 class="settings-group-title" id="backgroundColorTitle" data-i18n="backgroundColor">背景色</h3>
+            <div class="settings-card">
+              <div class="segmented" role="radiogroup" aria-labelledby="backgroundColorTitle" id="backgroundColorGroup" data-setting="backgroundColor">
+                <button type="button" class="segmented-option" role="radio" aria-checked="true" tabindex="0" data-value="auto">
+                  <span data-i18n="followHost">跟随宿主</span>
+                  <span class="segmented-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="segmented-option" role="radio" aria-checked="false" tabindex="-1" data-value="#0a0a0c">
+                  <span data-i18n="bgDark">深色</span>
+                  <span class="segmented-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="segmented-option" role="radio" aria-checked="false" tabindex="-1" data-value="#f2f2f7">
+                  <span data-i18n="bgLight">浅色</span>
+                  <span class="segmented-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="segmented-option" id="bgColorCustomOption" role="radio" aria-checked="false" tabindex="-1" data-value="custom" aria-haspopup="dialog" aria-expanded="false" aria-controls="bgColorPopover">
+                  <span data-i18n="custom">自定义</span>
+                  <span class="segmented-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="settings-group">
+            <h3 class="settings-group-title" id="languageTitle" data-i18n="language">语言</h3>
+            <div class="settings-card">
+              <div class="segmented" role="radiogroup" aria-labelledby="languageTitle" id="languageGroup" data-setting="language">
+                <button type="button" class="segmented-option" role="radio" aria-checked="true" tabindex="0" data-value="auto">
+                  <span data-i18n="followHost">跟随宿主</span>
+                  <span class="segmented-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="segmented-option" role="radio" aria-checked="false" tabindex="-1" data-value="zh">
+                  <span data-i18n="langZh">简体中文</span>
+                  <span class="segmented-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+                <button type="button" class="segmented-option" role="radio" aria-checked="false" tabindex="-1" data-value="en">
+                  <span data-i18n="langEn">English</span>
+                  <span class="segmented-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-popover" id="themeColorPopover" role="dialog" aria-label="自定义前景色" data-i18n-aria-label="themePickerLabel" hidden>
+      <div class="color-sv" id="themeColorSv" role="slider" tabindex="0" aria-label="饱和度与明度" data-i18n-aria-label="colorSvLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <span class="color-sv-thumb" id="themeColorSvThumb" aria-hidden="true"></span>
+      </div>
+      <div class="color-hue" id="themeColorHue" role="slider" tabindex="0" aria-label="色相" data-i18n-aria-label="colorHueLabel" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+        <span class="color-hue-thumb" id="themeColorHueThumb" aria-hidden="true"></span>
+      </div>
+      <div class="color-hex-row">
+        <input class="color-hex-input" id="themeColorPickerHex" type="text" value="#0a84ff" maxlength="7" spellcheck="false" autocomplete="off" aria-label="十六进制颜色值" data-i18n-aria-label="colorHexLabel" aria-describedby="themeColorPickerHexError" />
+        <span class="color-hex-error" id="themeColorPickerHexError" data-i18n="colorHexInvalid" hidden>格式应为 #rrggbb</span>
+      </div>
+    </div>
+    <div class="color-popover" id="bgColorPopover" role="dialog" aria-label="自定义背景色" data-i18n-aria-label="bgPickerLabel" hidden>
+      <div class="color-sv" id="bgColorSv" role="slider" tabindex="0" aria-label="饱和度与明度" data-i18n-aria-label="colorSvLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <span class="color-sv-thumb" id="bgColorSvThumb" aria-hidden="true"></span>
+      </div>
+      <div class="color-hue" id="bgColorHue" role="slider" tabindex="0" aria-label="色相" data-i18n-aria-label="colorHueLabel" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+        <span class="color-hue-thumb" id="bgColorHueThumb" aria-hidden="true"></span>
+      </div>
+      <div class="color-hex-row">
+        <input class="color-hex-input" id="bgColorPickerHex" type="text" value="#0a0a0c" maxlength="7" spellcheck="false" autocomplete="off" aria-label="十六进制颜色值" data-i18n-aria-label="colorHexLabel" aria-describedby="bgColorPickerHexError" />
+        <span class="color-hex-error" id="bgColorPickerHexError" data-i18n="colorHexInvalid" hidden>格式应为 #rrggbb</span>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

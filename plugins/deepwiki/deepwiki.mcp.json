@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "deepwiki": {
+      "type": "streamable-http",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "description": "DeepWiki：读取公开 GitHub 仓库的 Wiki 结构与内容，并对其提问",
+      "timeout": 30000
+    }
+  }
+}

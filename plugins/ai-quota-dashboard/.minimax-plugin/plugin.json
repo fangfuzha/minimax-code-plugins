@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "ai-quota-dashboard",
+  "displayName": "AI 额度看板",
+  "version": "1.0.0",
+  "description": "可视化各家 AI API 的额度与用量",
+  "author": "fangfuzha",
+  "icon": "icon.png",
+  "category": "Business",
+  "exampleQueries": [
+    "打开 AI 额度看板",
+    "查看各家 AI 的额度使用情况",
+    "配置 MiniMax 的 API Key",
+    "刷新额度数据"
+  ],
+  "apps": [],
+  "mcpServers": [],
+  "skills": []
+}

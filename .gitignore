@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+*.log
+
+# 临时文件与本地产物（不要提交到仓库）
+.shots/
+.tmp*/
+tmp/
+.split-check/
+.verify-tmp/
+*.tmp
+*.bak
+*.orig
+*.rej

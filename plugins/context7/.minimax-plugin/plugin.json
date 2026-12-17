@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "context7",
+  "displayName": "Context7",
+  "version": "1.0.0",
+  "description": "通过 Context7 查询库与框架的当前版本文档、升级指南和源码，而不是凭记忆或搜索结果回答。",
+  "author": "fangfuzha",
+  "icon": "icon.png",
+  "darkIcon": "icon-dark.png",
+  "category": "Code",
+  "exampleQueries": [
+    "Next.js 15 的 middleware 里怎么读 cookie？",
+    "React 19 的 use hook 稳定了吗，官方迁移说明是什么？",
+    "从 zod v3 升到 v4 有哪些破坏性变更？"
+  ],
+  "apps": [],
+  "mcpServers": [
+    "context7.mcp.json"
+  ],
+  "skills": [
+    "skills/context7/SKILL.md"
+  ]
+}
