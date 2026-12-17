@@ -1,0 +1,19 @@
+# 放行策略（allowlist）：默认忽略当前目录下的一切，只显式放行需要入库的文件。
+# 新增文件时必须在这里补一行放行规则，否则不会被 git 看到。
+# 注意：git 不会进入已被忽略的目录，所以每一级目录也要单独放行。
+*
+!/.gitignore
+
+# 插件声明与说明
+!/.minimax-plugin/
+!/.minimax-plugin/plugin.json
+!/deepwiki.mcp.json
+!/README.md
+!/LICENSE
+!/icon.png
+!/icon-dark.png
+
+# Skill
+!/skills/
+!/skills/deepwiki/
+!/skills/deepwiki/SKILL.md

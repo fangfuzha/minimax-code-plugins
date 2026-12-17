@@ -69,7 +69,7 @@ plugins/
     miniapp/miniapp.json          # Mini App 运行时配置
     miniapp/client/index.html     # 看板页面
     miniapp/node/server.mjs       # Node 服务
-    icon.png, README.md, LICENSE
+    icon.png, icon-dark.png, README.md, LICENSE
 scripts/
   validate.mjs                    # 校验全部插件包
 ```
@@ -84,4 +84,4 @@ node scripts/validate.mjs
 
 ## 许可
 
-Apache-2.0，见 [LICENSE](LICENSE)。
+MIT，见 [LICENSE](LICENSE)。

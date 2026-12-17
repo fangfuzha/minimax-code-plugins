@@ -110,7 +110,7 @@ Key 存储在运行时数据目录（`context.dataDir/config.json`），原子�
 plugins/ai-quota-dashboard/
 ├── package.json                  # mcode 包声明
 ├── README.md
-├── icon.png
+├── icon.png, icon-dark.png
 ├── .minimax-plugin/plugin.json   # Mini App 元数据
 ├── .gitignore                    # 放行策略：默认忽略一切，只显式放行入库文件
 └── miniapp/
@@ -150,4 +150,4 @@ plugins/ai-quota-dashboard/
 
 ## 许可
 
-Apache-2.0，见 [LICENSE](LICENSE)。
+MIT，见 [LICENSE](LICENSE)。

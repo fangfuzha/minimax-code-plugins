@@ -27,4 +27,4 @@ vite 的插件机制在源码里怎么实现的？
 
 ## 许可
 
-Apache-2.0，见 [LICENSE](LICENSE)。
+MIT，见 [LICENSE](LICENSE)。

@@ -6,6 +6,7 @@
   "description": "可视化各家 AI API 的额度与用量",
   "author": "fangfuzha",
   "icon": "icon.png",
+  "darkIcon": "icon-dark.png",
   "category": "Business",
   "exampleQueries": [
     "打开 AI 额度看板",

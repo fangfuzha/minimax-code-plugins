@@ -1,14 +1,14 @@
-node_modules/
-.DS_Store
-*.log
+# 放行策略（allowlist）：默认忽略本仓库根目录下的一切，只显式放行需要入库的文件与目录。
+# 新增文件时必须在这里补一行放行规则（或放行其所在目录），否则不会被 git 看到。
+# 注意：git 不会进入已被忽略的目录，所以每一级目录也要单独放行。
+*
+!/.gitignore
 
-# 临时文件与本地产物（不要提交到仓库）
-.shots/
-.tmp*/
-tmp/
-.split-check/
-.verify-tmp/
-*.tmp
-*.bak
-*.orig
-*.rej
+# 顶层文件
+!/LICENSE
+!/README.md
+!/minimax-plugin-bazaar.json
+
+# 插件目录（各插件内部有自己的放行策略 .gitignore）
+!/plugins/
+!/plugins/*/

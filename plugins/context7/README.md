@@ -43,4 +43,4 @@ React 19 的 use hook 现在稳定了吗？官方迁移说明是什么？
 
 ## 许可
 
-Apache-2.0，见 [LICENSE](LICENSE)。
+MIT，见 [LICENSE](LICENSE)。
