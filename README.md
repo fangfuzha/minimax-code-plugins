@@ -56,7 +56,11 @@ plugins/
   context7/
     .minimax-plugin/plugin.json   # 插件清单
     context7.mcp.json             # MCP 连接
-    skills/context7/SKILL.md      # 使用流程
+    skills/context7/
+      SKILL.md                    # 使用流程（精简版，指向 references）
+      references/
+        experimental-tools.md     # 实验性工具与源码查询参数
+        authentication.md         # OAuth 登录与排障
     icon.png, icon-dark.png, README.md, LICENSE
   deepwiki/
     .minimax-plugin/plugin.json

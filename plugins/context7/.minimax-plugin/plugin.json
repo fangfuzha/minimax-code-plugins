@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "context7",
   "displayName": "Context7",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "通过 Context7 查询库与框架的当前版本文档、升级指南和源码，而不是凭记忆或搜索结果回答。",
   "author": "fangfuzha",
   "icon": "icon.png",

@@ -9,7 +9,7 @@
   - 升级工具：`get-upgrade-guide`
   - 实验性源码工具：`grep-code`、`glob-code`、`read-code`、`find-symbol`
   - 反馈工具：`submit-docs-feedback`
-- `context7` Skill：解析 → 查询 → 升级指南 → 源码定位 → 作答的完整流程，以及 OAuth 登录步骤。
+- `context7` Skill：解析 → 查询 → 升级指南 → 源码定位 → 作答的完整流程；主文件保持精简，实验性工具与认证的详细说明拆到 `skills/context7/references/experimental-tools.md` 与 `skills/context7/references/authentication.md`。
 
 ## 典型提问
 
