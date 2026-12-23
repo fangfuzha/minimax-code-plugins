@@ -1,0 +1,136 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - '*-v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugin-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Resolve tag metadata
+        id: meta
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          plugin="${tag%-v*}"
+          version="${tag##*-v}"
+          if [ "$plugin" = "$tag" ] || [ -z "$plugin" ] || [ -z "$version" ]; then
+            echo "tag must look like <plugin>-v<semver>: $tag" >&2
+            exit 1
+          fi
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "tag version must be SemVer x.y.z: $version" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "plugin=$plugin" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Validate package and version
+        env:
+          PLUGIN: ${{ steps.meta.outputs.plugin }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          manifest="plugins/${PLUGIN}/.minimax-plugin/plugin.json"
+          test -f "$manifest"
+          node -e "const m = require('./${manifest}'); if (m.name !== process.env.PLUGIN || m.version !== process.env.VERSION) { console.error('tag/manifest mismatch: ' + m.name + ' ' + m.version); process.exit(1); }"
+          node scripts/validate.mjs
+
+      - name: Pack artifact
+        env:
+          PLUGIN: ${{ steps.meta.outputs.plugin }}
+        run: node scripts/release.mjs pack "$PLUGIN"
+
+      - name: Prepare release notes
+        id: notes
+        env:
+          PLUGIN: ${{ steps.meta.outputs.plugin }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          display="$(node -e "const m = require('./plugins/${PLUGIN}/.minimax-plugin/plugin.json'); process.stdout.write(m.displayName || m.name);")"
+          echo "display=$display" >> "$GITHUB_OUTPUT"
+          node -e '
+            const fs = require("node:fs");
+            const cp = require("node:child_process");
+            const plugin = process.env.PLUGIN;
+            const version = process.env.VERSION;
+            const tag = process.env.TAG;
+            let notes = "";
+            try {
+              const index = JSON.parse(fs.readFileSync("minimax-plugin-bazaar.json", "utf8"));
+              notes = index.plugins?.[plugin]?.releases?.[version]?.changelog || "";
+            } catch {}
+            if (!notes) {
+              try {
+                notes = cp.execFileSync("git", ["tag", "-l", "--format=%(contents)", tag], { encoding: "utf8" }).trim();
+              } catch {}
+            }
+            if (!notes) {
+              const manifest = JSON.parse(fs.readFileSync(`plugins/${plugin}/.minimax-plugin/plugin.json`, "utf8"));
+              notes = `${manifest.displayName || plugin} v${version}`;
+            }
+            fs.writeFileSync("release-notes.md", notes + "\n");
+          '
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLUGIN: ${{ steps.meta.outputs.plugin }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          DISPLAY: ${{ steps.notes.outputs.display }}
+        run: |
+          set -euo pipefail
+          zip="dist/${PLUGIN}-${VERSION}.zip"
+          test -f "$zip"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; published releases are immutable" >&2
+            exit 1
+          fi
+          gh release create "$TAG" "$zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "${DISPLAY} v${VERSION}" \
+            --notes-file release-notes.md
+
+      - name: Update bazaar index on main
+        env:
+          PLUGIN: ${{ steps.meta.outputs.plugin }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          node -e "const m = require('./plugins/${PLUGIN}/.minimax-plugin/plugin.json'); if (m.version !== process.env.VERSION) { console.error('main manifest version ' + m.version + ' does not match tag version ' + process.env.VERSION); process.exit(1); }"
+          node scripts/release.mjs index "$PLUGIN" --notes "$(cat release-notes.md)"
+          git add minimax-plugin-bazaar.json
+          if git diff --cached --quiet; then
+            echo "index already up to date"
+          else
+            git commit -m "chore(release): publish ${PLUGIN} v${VERSION}"
+            git push origin HEAD:main
+          fi

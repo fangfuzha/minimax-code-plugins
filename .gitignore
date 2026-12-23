@@ -8,6 +8,12 @@
 !/LICENSE
 !/README.md
 !/minimax-plugin-bazaar.json
+!/AGENTS.md
+
+# GitHub Actions 工作流
+!/.github/
+!/.github/workflows/
+!/.github/workflows/*.yml
 
 # 脚本
 !/scripts/

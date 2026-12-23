@@ -92,34 +92,26 @@ node scripts/validate.mjs
 每个插件的版本以 `plugins/<插件>/.minimax-plugin/plugin.json` 的 `version` 为准。发布产物是 GitHub Release 中的 `<插件>-<版本>.zip`（确定性 ZIP，压缩包根目录即插件目录，含 `.minimax-plugin/plugin.json`）；索引 `minimax-plugin-bazaar.json` 里的 `download_url` 指向不可变的 release 资产，并写入 `sha256` 与 `size`。`main` 分支后续更新不会改变已发布版本，旧版本可按自己的 tag/release 随时下载。
 
 1. 修改插件代码，并在 `plugins/<插件>/.minimax-plugin/plugin.json` 提升 `version`（SemVer），提交并推送 `main`。
-2. 打包产物（要求 `plugins/<插件>` 工作区干净，产物输出到本地 `dist/`，默认不入库）：
-
-   ```bash
-   node scripts/release.mjs pack <插件>   # 生成 dist/<插件>-<版本>.zip，打印 sha256 / size / download_url
-   ```
-
-3. 更新索引中该版本的条目（写入 `download_url`、`sha256`、`size` 与 `updated_at`；`--notes` 作为 changelog）：
-
-   ```bash
-   node scripts/release.mjs index <插件> --notes "本次变更说明"
-   ```
-
-4. 提交 `minimax-plugin-bazaar.json` 的改动并推送 `main`。
-5. 用 `gh` 手动发布产物（tag 命名为 `<插件>-v<版本>`）：
+2. 创建并推送对应标签（**必须与 `plugin.json` 的 `version` 一致**）：
 
    ```bash
    git tag -a <插件>-v<版本> -m "<插件> v<版本>"
    git push origin <插件>-v<版本>
-   gh release create <插件>-v<版本> dist/<插件>-<版本>.zip \
-     --repo fangfuzha/minimax-code-plugins \
-     --title "<插件> v<版本>" \
-     --notes "本次变更说明"
    ```
 
-   也可以用一条命令自动完成打包、tag 推送、`gh release create` 和索引更新：
-   `node scripts/release.mjs publish <插件> --notes "本次变更说明"`（执行后记得提交更新后的索引）。
+   推送标签会触发 `.github/workflows/release-plugin.yml`，自动完成：校验版本并运行 `node scripts/validate.mjs` → 打包 `dist/<插件>-<版本>.zip` → 用 `gh` 创建 GitHub Release 并上传 ZIP → 更新 `minimax-plugin-bazaar.json` 的 `releases["<版本>"]` 并自动提交推送到 `main`。
 
-已发布的版本条目不可修改：有改动时提升版本号并新增 `releases` 记录；不要移动已推送的 tag。
+3. 本地预检或手动兜底（产物在本地 `dist/`，默认不入库）：
+
+   ```bash
+   node scripts/validate.mjs
+   node scripts/release.mjs pack <插件>                     # 生成 ZIP，打印 sha256 / size / download_url
+   node scripts/release.mjs index <插件> --notes "变更说明"  # 仅更新本地索引
+   ```
+
+   若 Actions 不可用，可手动 `gh release create <插件>-v<版本> dist/<插件>-<版本>.zip --repo fangfuzha/minimax-code-plugins --title "<插件> v<版本>" --notes "..."`，再提交索引改动。
+
+已发布的版本条目不可修改：有改动时提升版本号并新增 `releases` 记录；不要移动或复用已推送的 tag。
 
 ## 许可
 
