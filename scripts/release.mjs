@@ -281,7 +281,7 @@ async function updateIndex({ name, version, slug, tag, asset, sha256, size, note
     sha256,
     size,
   };
-  const text = formatValue(index, 0).replace(/\n/g, '\r\n') + '\r\n';
+  const text = formatValue(index, 0) + '\n';
   await writeFile(INDEX_FILE, text, 'utf8');
   return plugin.releases[version];
 }
