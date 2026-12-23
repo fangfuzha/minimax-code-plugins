@@ -24,6 +24,13 @@
           "download_url": "https://github.com/fangfuzha/minimax-code-plugins/releases/download/context7-v1.0.0/context7-1.0.0.zip",
           "sha256": "ee5d92bb1a80439d756e12bd273d9611c8b1814898d046427c2801c2940849ee",
           "size": 24808
+        },
+        "1.1.0": {
+          "changelog": "Context7 v1.1.0：拆分实验性工具与 OAuth 登录说明到 skill references。",
+          "updated_at": "2026-12-23T04:32:49.225Z",
+          "download_url": "https://github.com/fangfuzha/minimax-code-plugins/releases/download/context7-v1.1.0/context7-1.1.0.zip",
+          "sha256": "636257ee50d4e560204b43bb9f1ed3d941ad70576f5b2a8ac32f7e4f79b78403",
+          "size": 26527
         }
       }
     },
