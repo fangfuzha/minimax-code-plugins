@@ -4,7 +4,7 @@
     "name": "fangfuzha 插件源",
     "author": "fangfuzha",
     "homepage": "https://github.com/fangfuzha/minimax-code-plugins",
-    "description": "fangfuzha 维护的 MiniMax Code 插件：Context7、DeepWiki 与 AI 额度看板。"
+    "description": "fangfuzha 维护的 MiniMax Code 插件：Context7、DeepWiki、AI 额度看板、git 视图与文件浏览器。"
   },
   "plugins": {
     "context7": {
@@ -73,6 +73,30 @@
           "size": 133123
         }
       }
+    },
+    "git-view": {
+      "display_name": "git 视图",
+      "desc": "在会话右侧栏以图形化方式实时只读查看 Git 仓库：提交图谱、分支标签、暂存/未暂存改动与 diff，左侧列表可调宽。",
+      "categories": ["Code"],
+      "icon_url": "./plugins/git-view/icon.png",
+      "dark_icon_url": "./plugins/git-view/icon-dark.png",
+      "readme_url": "./plugins/git-view/README.md",
+      "bug_report_url": "https://github.com/fangfuzha/minimax-code-plugins/issues",
+      "maintainer": "fangfuzha",
+      "maintainer_url": "https://github.com/fangfuzha",
+      "releases": {}
+    },
+    "file-explorer": {
+      "display_name": "文件浏览器",
+      "desc": "在会话右侧栏以 VS Code / IDEA 风格实时只读查看项目文件：文件树、Markdown 渲染与内容预览、文件名/内容搜索，并可拖动调整侧栏宽度。",
+      "categories": ["Code"],
+      "icon_url": "./plugins/file-explorer/icon.png",
+      "dark_icon_url": "./plugins/file-explorer/icon-dark.png",
+      "readme_url": "./plugins/file-explorer/README.md",
+      "bug_report_url": "https://github.com/fangfuzha/minimax-code-plugins/issues",
+      "maintainer": "fangfuzha",
+      "maintainer_url": "https://github.com/fangfuzha",
+      "releases": {}
     }
   }
 }

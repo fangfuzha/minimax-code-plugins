@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "file-explorer",
+  "displayName": "文件浏览器",
+  "version": "1.1.2",
+  "description": "在会话右侧栏以 VS Code / IDEA 风格实时只读查看当前项目文件：文件树、内容预览（支持 Markdown 渲染）与文件名/内容搜索，并可拖动调整侧栏宽度。",
+  "author": "fangfuzha",
+  "icon": "icon.png",
+  "darkIcon": "icon-dark.png",
+  "category": "Code",
+  "exampleQueries": [
+    "打开文件浏览器查看当前项目的文件树",
+    "在文件浏览器里预览某个文件的内容",
+    "在文件浏览器里按文件名或内容搜索文件",
+    "预览项目里的 Markdown 文档"
+  ],
+  "apps": [],
+  "mcpServers": [],
+  "skills": []
+}

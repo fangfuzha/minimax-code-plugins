@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Git View</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="boot" id="boot" role="status" aria-live="polite">正在连接宿主会话…</div>
+    <div class="fatal" id="fatal" hidden></div>
+
+    <div class="app" id="app" hidden>
+      <header class="app-header">
+        <div class="header-left">
+          <h1 class="repo-name" id="repo-name">Git View</h1>
+          <span class="pill readonly-pill" id="readonly-pill" title="只读：仅查看，不修改仓库"></span>
+          <span class="pill op-pill" id="op-pill" hidden></span>
+        </div>
+        <div class="header-right">
+          <a class="icon-btn github-btn" id="github-btn" target="_blank" rel="noopener noreferrer" hidden></a>
+          <span class="pill branch-pill" id="branch-pill" hidden></span>
+          <span class="sync-text" id="sync-text" hidden></span>
+          <span class="live-badge" id="live-badge" role="status" data-status="connecting" title="实时更新状态">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="live-label">连接中</span>
+          </span>
+          <button type="button" class="icon-btn" id="refresh-btn" aria-label="刷新" title="刷新"></button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Git 视图" id="tabs">
+        <button type="button" role="tab" id="tab-changes" aria-controls="panel-changes" aria-selected="true" tabindex="0" data-tab="changes">变更<span class="tab-count" id="count-changes" hidden></span></button>
+        <button type="button" role="tab" id="tab-graph" aria-controls="panel-graph" aria-selected="false" tabindex="-1" data-tab="graph">图谱</button>
+        <button type="button" role="tab" id="tab-branches" aria-controls="panel-branches" aria-selected="false" tabindex="-1" data-tab="branches">分支</button>
+        <button type="button" role="tab" id="tab-stashes" aria-controls="panel-stashes" aria-selected="false" tabindex="-1" data-tab="stashes">储藏<span class="tab-count" id="count-stashes" hidden></span></button>
+      </nav>
+
+      <main class="panels" id="panels">
+        <section class="panel" role="tabpanel" id="panel-changes" aria-labelledby="tab-changes" tabindex="0"></section>
+        <section class="panel" role="tabpanel" id="panel-graph" aria-labelledby="tab-graph" tabindex="0" hidden></section>
+        <section class="panel" role="tabpanel" id="panel-branches" aria-labelledby="tab-branches" tabindex="0" hidden></section>
+        <section class="panel" role="tabpanel" id="panel-stashes" aria-labelledby="tab-stashes" tabindex="0" hidden></section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

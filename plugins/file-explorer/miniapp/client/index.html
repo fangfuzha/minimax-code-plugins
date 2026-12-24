@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>File Explorer</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/views.css" />
+  </head>
+  <body>
+    <div class="boot" id="boot" role="status" aria-live="polite"></div>
+    <div class="fatal" id="fatal" role="alert" hidden></div>
+
+    <div class="app" id="app" hidden>
+      <header class="app-header">
+        <div class="header-left">
+          <span class="header-icon" id="workspace-icon" aria-hidden="true"></span>
+          <h1 class="workspace-name" id="workspace-name"></h1>
+          <span class="pill readonly-pill" id="readonly-pill"></span>
+        </div>
+        <div class="header-right">
+          <span class="live-badge" id="live-badge" role="status" data-status="connecting"></span>
+          <button type="button" class="icon-btn" id="refresh-btn"></button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <section class="pane pane-explorer" id="explorer-pane">
+          <form class="search-form" id="search-form" role="search"></form>
+          <div class="list-host" id="list-host"></div>
+        </section>
+        <div class="pane-resizer" id="pane-resizer" role="separator" aria-orientation="vertical" aria-controls="explorer-pane" tabindex="0"></div>
+        <section class="pane pane-editor" id="editor-pane"></section>
+      </main>
+
+      <footer class="status-bar" id="status-bar"></footer>
+    </div>
+
+    <div id="custom-scrollbar-layer" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

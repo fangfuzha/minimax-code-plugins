@@ -9,6 +9,7 @@
 //   - 版本号来自 plugins/<plugin>/.minimax-plugin/plugin.json 的 version（SemVer）
 //   - tag 形如 <plugin>-v<version>，资产名 <plugin>-<version>.zip
 //   - ZIP 内是插件目录相对路径的扁平根目录（.minimax-plugin/plugin.json 在根）
+//   - 发布 ZIP 不含测试：tests/、test/、__tests__/ 目录与 *.test.* / *.spec.* 文件不打进 ZIP（测试仍保留在仓库中）
 //   - 已发布的版本条目不可变：修改代码后必须提升版本号并新增 release 条目
 
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
@@ -112,6 +113,17 @@ function listTrackedFiles(name) {
   return rels;
 }
 
+// 测试路径不打进发布 ZIP（测试仍保留在仓库中）：tests/、test/、__tests__/ 目录与 *.test.* / *.spec.* 文件
+const TEST_DIR_NAMES = new Set(['tests', 'test', '__tests__']);
+const TEST_FILE_RE = /\.(test|spec)\.[^.]+$/i;
+
+function isTestPath(rel) {
+  const segments = rel.split('/');
+  if (TEST_DIR_NAMES.has(segments[0])) return true;
+  if (segments.slice(0, -1).includes('__tests__')) return true;
+  return TEST_FILE_RE.test(segments[segments.length - 1]);
+}
+
 // ---------- 确定性 ZIP（store/deflate、固定时间戳、排序、扁平根目录） ----------
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -210,7 +222,9 @@ function artifactNames(manifest) {
 async function buildArtifact(name) {
   ensurePluginClean(name);
   const { manifest } = await readManifest(name);
-  const rels = listTrackedFiles(name);
+  const tracked = listTrackedFiles(name);
+  const rels = tracked.filter((rel) => !isTestPath(rel));
+  const excludedTests = tracked.length - rels.length;
   const entries = [];
   for (const rel of rels) {
     const full = join(pluginDir(name), ...rel.split('/'));
@@ -222,14 +236,14 @@ async function buildArtifact(name) {
   await writeFile(names.zipPath, zip);
   const sha256 = sha256Hex(zip);
   const size = zip.length;
-  return { name, manifest, ...names, sha256, size, fileCount: entries.length, files: rels };
+  return { name, manifest, ...names, sha256, size, fileCount: entries.length, files: rels, excludedTests };
 }
 
 async function packCommand(name, opts) {
   const info = await buildArtifact(name);
   const slug = repoSlug(opts.repo);
   const download_url = releaseUrl(slug, info.tag, info.asset);
-  console.log('built dist/' + info.asset + ' (files=' + info.fileCount + ', size=' + info.size + ', sha256=' + info.sha256 + ')');
+  console.log('built dist/' + info.asset + ' (files=' + info.fileCount + ', excludedTests=' + info.excludedTests + ', size=' + info.size + ', sha256=' + info.sha256 + ')');
   console.log('tag: ' + info.tag);
   console.log('download_url: ' + download_url);
   return { ...info, slug, download_url };

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "git-view",
+  "displayName": "git 视图",
+  "version": "1.0.0",
+  "description": "在右侧栏以图形化方式实时只读查看 Git 仓库：提交图谱、分支标签、工作区改动与 diff。",
+  "author": "fangfuzha",
+  "icon": "icon.png",
+  "darkIcon": "icon-dark.png",
+  "category": "Code",
+  "exampleQueries": [
+    "打开 git 视图查看当前仓库的提交图谱",
+    "查看当前工作区的 Git 改动与 diff",
+    "查看当前项目的分支、标签和储藏"
+  ],
+  "apps": [],
+  "mcpServers": [],
+  "skills": []
+}
