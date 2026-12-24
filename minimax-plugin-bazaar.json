@@ -84,7 +84,15 @@
       "bug_report_url": "https://github.com/fangfuzha/minimax-code-plugins/issues",
       "maintainer": "fangfuzha",
       "maintainer_url": "https://github.com/fangfuzha",
-      "releases": {}
+      "releases": {
+        "1.0.0": {
+          "changelog": "git 视图 v1.0.0：会话右侧栏实时只读 Git 查看器，支持提交图谱、分支标签、暂存/未暂存改动与 diff、树形变更列表、统一/双栏 diff、可调宽左侧栏与性能优化。",
+          "updated_at": "2026-12-24T12:46:21.094Z",
+          "download_url": "https://github.com/fangfuzha/minimax-code-plugins/releases/download/git-view-v1.0.0/git-view-1.0.0.zip",
+          "sha256": "a685556688f4788f80a0b8e412f314c96cb48b123134946a7f2510baac14adf6",
+          "size": 178650
+        }
+      }
     },
     "file-explorer": {
       "display_name": "文件浏览器",
