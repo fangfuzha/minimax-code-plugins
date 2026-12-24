@@ -104,7 +104,15 @@
       "bug_report_url": "https://github.com/fangfuzha/minimax-code-plugins/issues",
       "maintainer": "fangfuzha",
       "maintainer_url": "https://github.com/fangfuzha",
-      "releases": {}
+      "releases": {
+        "1.1.2": {
+          "changelog": "文件浏览器 v1.1.2：会话右侧栏只读项目文件浏览器，支持文件树、Markdown 渲染预览、文件名/内容搜索、可调侧栏宽度、实时增量刷新与性能优化。",
+          "updated_at": "2026-12-24T12:46:38.270Z",
+          "download_url": "https://github.com/fangfuzha/minimax-code-plugins/releases/download/file-explorer-v1.1.2/file-explorer-1.1.2.zip",
+          "sha256": "1d99f437cfc8186b65e5acc0ec1c7e557ace52653cd252446bd12ee2cd28511d",
+          "size": 395371
+        }
+      }
     }
   }
 }
